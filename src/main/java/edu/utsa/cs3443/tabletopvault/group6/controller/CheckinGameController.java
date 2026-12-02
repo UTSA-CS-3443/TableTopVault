@@ -7,7 +7,12 @@ import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.Label;
-import javafx.scene.control.ListView;
+import javafx.scene.control.TableView;
+import javafx.scene.control.TableColumn;
+import javafx.beans.property.ReadOnlyStringWrapper;
+import javafx.beans.property.ReadOnlyObjectWrapper;
+import javafx.scene.control.TableCell;
+import java.time.LocalDate;
 
 import java.io.FileNotFoundException;
 import java.util.List;
@@ -23,7 +28,22 @@ public class CheckinGameController {
     private ComboBox<String> activeRentalsComboBox;
 
     @FXML
-    private ListView<String> rentalHistoryListView;
+    private TableView<Rental> rentalHistoryTableView;
+
+    @FXML
+    private TableColumn<Rental, String> gameTitleColumn;
+
+    @FXML
+    private TableColumn<Rental, String> customerColumn;
+
+    @FXML
+    private TableColumn<Rental, LocalDate> checkoutDateColumn;
+
+    @FXML
+    private TableColumn<Rental, LocalDate> returnDateColumn;
+
+    @FXML
+    private TableColumn<Rental, Boolean> returnedColumn;
 
     @FXML
     private Label checkinStatusLabel;
@@ -38,8 +58,27 @@ public class CheckinGameController {
     @FXML
     public void initialize() throws FileNotFoundException {
         gameRentalManager = GameRentalManager.getInstance();
+
+        gameTitleColumn.setCellValueFactory(cell -> new ReadOnlyStringWrapper(cell.getValue().getGame().getGameTitle()));
+
+        customerColumn.setCellValueFactory(cell -> new ReadOnlyStringWrapper(cell.getValue().getCustomer().getFullName()));
+
+        checkoutDateColumn.setCellValueFactory(cell -> new ReadOnlyObjectWrapper<>(cell.getValue().getCheckoutDate()));
+
+        returnDateColumn.setCellValueFactory(cell -> new ReadOnlyObjectWrapper<>(cell.getValue().getReturnDate()));
+
+        returnedColumn.setCellValueFactory(cell -> new ReadOnlyObjectWrapper<>(cell.getValue().isReturned()));
+
+        returnDateColumn.setCellFactory(column -> new TableCell<Rental, LocalDate>() {
+                    @Override
+                    protected void updateItem(LocalDate date, boolean empty) {
+                        super.updateItem(date, empty);
+                        setText(empty ? null : date == null ? "Not returned" : date.toString());
+                    }
+                });
         refreshRentals();
     }
+
 
     /**
      * Refreshes the active rental dropdown and full rental history ListView.
@@ -50,11 +89,8 @@ public class CheckinGameController {
                 .map(r -> r.getGame().getGameTitle() + " — " + r.getCustomer().getFullName())
                 .collect(Collectors.toList());
         activeRentalsComboBox.setItems(FXCollections.observableArrayList(activeItems));
-
-        List<String> allHistory = gameRentalManager.getRentals().stream()
-                .map(Rental::toString)
-                .collect(Collectors.toList());
-        rentalHistoryListView.setItems(FXCollections.observableArrayList(allHistory));
+        rentalHistoryTableView.setItems(FXCollections.observableArrayList(gameRentalManager.getRentals()));
+        rentalHistoryTableView.sort();
     }
 
     /**
