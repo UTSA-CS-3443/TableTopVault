@@ -11,6 +11,21 @@ public class Game {
     private boolean available;
     private String gameNotes;
 
+
+
+     /*//////////////adding an extra attribute///////
+     //step 1: add new field, getter and setter to game.java
+    public int yearPublished;
+    public int getYearPublished() {
+    return yearPublished;
+    }
+    public void setYearPublished(int yearPublished) {
+    this.yearPublished = yearPublished;
+    }
+    step 2: update constructor
+    */
+
+
     /**
      *
      * @param gameTitle name of game

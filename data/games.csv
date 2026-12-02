@@ -1,17 +1,15 @@
-Scattergories,2,6,Party,false,Instruction book is sticky
+Scattergories,2,6,Party,true,Instruction book is sticky
 Scabble,2,4,Party,true,No comment
-Battleship,2,2,Strategy,false,No comment
-Ticket to Ride,2,5,Strategy,true,No comment
-Carcassonne,2,5,Strategy,true,No comment
-Pandemic,2,4,Cooperative,true,Missing one player reference card
-Clue,2,6,Mystery,true,No comment
+Battleship,2,2,Strategy,true,No comment
+Ticket to Ride,2,5,Strategy,false,No comment
+Pandemic,2,4,Cooperative,false,Missing one player reference card
+Clue,2,6,Mystery,false,No comment
 Monopoly,2,8,Family,true,Box has minor damage
 Risk,2,6,Strategy,true,No comment
 Uno,2,10,Card,true,No comment
-Dixit,3,6,Party,true,No comment
 Forbidden Island,2,4,Cooperative,true,No comment
 Betrayal at House on the Hill,3,6,Horror,true,No comment
-Sushi Go,2,5,Card,true,No comment
+Sushi Go,2,5,Card,false,No comment
 King of Tokyo,2,6,Family,true,No comment
 Dragonstone Quest,2,5,Fantasy,true,No comment
 Moonfall Colony,1,4,Science Fiction,true,No comment
@@ -21,5 +19,17 @@ Starforge Dominion,2,4,Strategy,true,No comment
 Goblin Market,2,5,Fantasy,true,No comment
 Shadowvale Chronicles,2,6,Adventure,true,No comment
 Crystal Caverns,1,4,Cooperative,true,No comment
-Clockwork Kingdom,2,4,Strategy,true,No comment
-Catan,3,6,Strategy,false,No comment
+Catan,3,6,Strategy,true,No comment
+Tapple,2,6,Party,true,No comment
+LCR Wild,2,6,Party,true,No comment
+Codenames,2,6,Mystery,true,No comment
+Taco Cat Goat Cheese Pizza,2,6,Party,true,No comment
+Hues and Cues,2,8,Party,true,No comment
+Patone : The Game,2,6,Party,true,No comment
+Spades,2,6,Card,true,No comment
+Paradise Killer,2,8,Mystery,true,Box is torn
+Mermaid Count,2,6,Party,true,No comment
+Wavelength,2,6,Party,true,Some cards bent
+Chess,2,2,Strategy,true,No comment
+Pass the Pigs,2,4,Family,true,No comment
+Twister,2,6,Party,true,No comment
